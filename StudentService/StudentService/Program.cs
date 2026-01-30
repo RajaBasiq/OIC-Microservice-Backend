@@ -1,3 +1,6 @@
+using StudentService.Helper.Abstraction;
+using StudentService.Helper.Implementation;
+using System.ComponentModel.Design;
 using System.Text.Json.Serialization;
 
 namespace StudentService
@@ -11,6 +14,12 @@ namespace StudentService
             {
                 options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
             }).ConfigureApiBehaviorOptions(options => { options.SuppressModelStateInvalidFilter = true; });
+            builder.Services.AddHttpClient("EducationService", client =>
+            {
+                client.BaseAddress = new Uri("https://localhost:7118/");
+                client.DefaultRequestHeaders.Add("Accept", "application/json");
+            });
+            builder.Services.AddScoped<IHttpHelper, HttpHelper>();
             var app = builder.Build();
             app.UseHttpsRedirection();
             app.UseRouting();

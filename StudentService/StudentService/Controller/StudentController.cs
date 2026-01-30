@@ -1,5 +1,8 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using StudentService.Helper.Abstraction;
+using System.ComponentModel.Design;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 
 namespace StudentService.Controller
@@ -9,9 +12,11 @@ namespace StudentService.Controller
     public class StudentController : ControllerBase
     {
         private readonly ILogger<StudentController> _logger;
-        public StudentController(ILogger<StudentController> logger)
+        private readonly IHttpHelper _httpHelper;
+        public StudentController(ILogger<StudentController> logger,IHttpHelper httpHelper)
         {
             _logger = logger;
+            _httpHelper = httpHelper;
         }
         // GET: api/students
         [HttpGet]
@@ -30,10 +35,11 @@ namespace StudentService.Controller
         }
         // GET: api/students/5
         [HttpGet("{id}")]
-        public IActionResult GetStudentById(int id)
+        public async Task<IActionResult> GetStudentById(int id)
         {
             try
             {
+                //var education =await _httpHelper.GetAsync<string>("EducationService", $"api/education/{id}");
                 _logger.LogInformation("GET student by id called. Id: {Id}", id);
                 return Ok($"Get student with id {id} called");
             }
@@ -45,11 +51,11 @@ namespace StudentService.Controller
         }
         // POST: api/students
         [HttpPost]
-        public IActionResult CreateStudent([FromBody] string name)
+        public async Task<IActionResult> CreateStudent([FromBody] string name)
         {
             try
             {
-
+                //var result = await _httpHelper.PostAsync<string,string>("EducationService", $"api/education",name);
                 _logger.LogInformation("POST create student called. Student: {Name}", name);
                 return Ok($"student create with {name}");
             }
@@ -63,14 +69,12 @@ namespace StudentService.Controller
 
         // PUT: api/students/5
         [HttpPut("{id}")]
-        public IActionResult UpdateStudent(int id, [FromBody] string name)
+        public async Task<IActionResult> UpdateStudent(int id, [FromBody] string name)
         {
             try
             {
-                _logger.LogInformation(
-                    "PUT update student called. Id: {Id}, Student: {Name}",
-                    id, name
-                );
+                //var result= await _httpHelper.PutAsync<string,string>("EducationService", $"api/education/{id}", name);
+                _logger.LogInformation("PUT update student called. Id: {Id}, Student: {Name}",id, name);
                 return Ok($"Update student with name  {name} called");
             }
             catch (Exception ex)
@@ -82,10 +86,11 @@ namespace StudentService.Controller
 
         // DELETE: api/students/5
         [HttpDelete("{id}")]
-        public IActionResult DeleteStudent(int id)
+        public async Task<IActionResult> DeleteStudent(int id)
         {
             try
             {
+                //var result = await _httpHelper.DeleteAsync<string>("EducationService", $"api/education/{id}");
                 _logger.LogInformation("DELETE student called. Id: {Id}", id);
                 return Ok($"Delete student with id {id} called");
             }
