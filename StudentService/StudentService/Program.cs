@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using ServiceProxies.DependencyInjection;
 
 namespace StudentService
 {
@@ -11,6 +12,7 @@ namespace StudentService
             {
                 options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
             }).ConfigureApiBehaviorOptions(options => { options.SuppressModelStateInvalidFilter = true; });
+            builder.Services.AddEducationProxy(builder.Configuration);
             var app = builder.Build();
             app.UseHttpsRedirection();
             app.UseRouting();

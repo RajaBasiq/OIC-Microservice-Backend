@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using ServiceProxies.Abstractions;
+using ServiceProxies.Proxies;
 using System.Xml.Linq;
 
 namespace StudentService.Controller
@@ -9,17 +11,21 @@ namespace StudentService.Controller
     public class StudentController : ControllerBase
     {
         private readonly ILogger<StudentController> _logger;
-        public StudentController(ILogger<StudentController> logger)
+        private readonly IEducationProxy _educationProxy;
+
+        public StudentController(ILogger<StudentController> logger, IEducationProxy educationProxy)
         {
             _logger = logger;
+            _educationProxy = educationProxy;
         }
         // GET: api/students
         [HttpGet]
-        public IActionResult GetAllStudents()
+        public async Task<IActionResult> GetAllStudents()
         {
             try
             {
                 _logger.LogInformation("GET all students called");
+                //var educations = await _educationProxy.GetAllEducation();
                 return Ok("Get all students called");
             }
             catch (Exception ex)
@@ -30,11 +36,12 @@ namespace StudentService.Controller
         }
         // GET: api/students/5
         [HttpGet("{id}")]
-        public IActionResult GetStudentById(int id)
+        public async Task <IActionResult> GetStudentById(int id)
         {
             try
             {
                 _logger.LogInformation("GET student by id called. Id: {Id}", id);
+                //var education = await _educationProxy.GetEducationById(id);
                 return Ok($"Get student with id {id} called");
             }
             catch (Exception ex)
@@ -45,12 +52,12 @@ namespace StudentService.Controller
         }
         // POST: api/students
         [HttpPost]
-        public IActionResult CreateStudent([FromBody] string name)
+        public async Task<IActionResult> CreateStudent([FromBody] string name)
         {
             try
             {
-
                 _logger.LogInformation("POST create student called. Student: {Name}", name);
+                //var education = await _educationProxy.CreateEducation(name);
                 return Ok($"student create with {name}");
             }
             catch (Exception ex)
@@ -63,7 +70,7 @@ namespace StudentService.Controller
 
         // PUT: api/students/5
         [HttpPut("{id}")]
-        public IActionResult UpdateStudent(int id, [FromBody] string name)
+        public async Task<IActionResult> UpdateStudent(int id, [FromBody] string name)
         {
             try
             {
@@ -71,6 +78,7 @@ namespace StudentService.Controller
                     "PUT update student called. Id: {Id}, Student: {Name}",
                     id, name
                 );
+                //var education = await _educationProxy.UpdateEducation(id, name);
                 return Ok($"Update student with name  {name} called");
             }
             catch (Exception ex)
@@ -87,6 +95,7 @@ namespace StudentService.Controller
             try
             {
                 _logger.LogInformation("DELETE student called. Id: {Id}", id);
+                //var result = _educationProxy.DeleteEducation(id);
                 return Ok($"Delete student with id {id} called");
             }
             catch (Exception ex)
