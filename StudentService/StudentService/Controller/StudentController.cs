@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using System.Xml.Linq;
+﻿using Microsoft.AspNetCore.Mvc;
+using ServiceProxies.Abstractions;
+using ServiceProxies.Dtos.EducationDtos;
+using ServiceProxies.Dtos.StudentDtos;
 
 namespace StudentService.Controller
 {
@@ -9,17 +10,21 @@ namespace StudentService.Controller
     public class StudentController : ControllerBase
     {
         private readonly ILogger<StudentController> _logger;
-        public StudentController(ILogger<StudentController> logger)
+        private readonly IEducationProxy _educationProxy;
+
+        public StudentController(ILogger<StudentController> logger, IEducationProxy educationProxy)
         {
             _logger = logger;
+            _educationProxy = educationProxy;
         }
         // GET: api/students
         [HttpGet]
-        public IActionResult GetAllStudents()
+        public async Task<IActionResult> GetAllStudents()
         {
             try
             {
                 _logger.LogInformation("GET all students called");
+                //var educations = await _educationProxy.GetAllEducation();
                 return Ok("Get all students called");
             }
             catch (Exception ex)
@@ -30,11 +35,12 @@ namespace StudentService.Controller
         }
         // GET: api/students/5
         [HttpGet("{id}")]
-        public IActionResult GetStudentById(int id)
+        public async Task<IActionResult> GetStudentById(int id)
         {
             try
             {
                 _logger.LogInformation("GET student by id called. Id: {Id}", id);
+                //var education = await _educationProxy.GetEducationById(id);
                 return Ok($"Get student with id {id} called");
             }
             catch (Exception ex)
@@ -45,48 +51,51 @@ namespace StudentService.Controller
         }
         // POST: api/students
         [HttpPost]
-        public IActionResult CreateStudent([FromBody] string name)
+        public async Task<IActionResult> CreateStudent([FromBody] StudentDto requestDto)
         {
             try
             {
 
-                _logger.LogInformation("POST create student called. Student: {Name}", name);
-                return Ok($"student create with {name}");
+                _logger.LogInformation("POST create student called. Student: {Name}", requestDto.name);
+                //var education = await _educationProxy.CreateEducation(new EducationDto { Id=requestDto.Id, name = requestDto.name });
+                return Ok($"student create with {requestDto.name}");
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, $"An error occurred while creating student with name {name}");
+                _logger.LogError(ex, $"An error occurred while creating student with name {requestDto.name}");
                 return BadRequest();
             }
 
         }
 
-        // PUT: api/students/5
-        [HttpPut("{id}")]
-        public IActionResult UpdateStudent(int id, [FromBody] string name)
+        // PUT: api/students
+        [HttpPut()]
+        public async Task<IActionResult> UpdateStudent([FromBody] StudentDto requestDto)
         {
             try
             {
                 _logger.LogInformation(
                     "PUT update student called. Id: {Id}, Student: {Name}",
-                    id, name
+                    requestDto.Id, requestDto.name
                 );
-                return Ok($"Update student with name  {name} called");
+                //var education = await _educationProxy.UpdateEducation(new EducationDto { Id = requestDto.Id, name = requestDto.name });
+                return Ok($"Update student with name  {requestDto.name} called");
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "An error occurred while getting student with name {name}", name);
+                _logger.LogError(ex, "An error occurred while getting student with name {name}", requestDto.name);
                 return BadRequest();
             }
         }
 
         // DELETE: api/students/5
         [HttpDelete("{id}")]
-        public IActionResult DeleteStudent(int id)
+        public async Task<IActionResult> DeleteStudent(int id)
         {
             try
             {
                 _logger.LogInformation("DELETE student called. Id: {Id}", id);
+                //var education = await _educationProxy.DeleteEducation(id);
                 return Ok($"Delete student with id {id} called");
             }
             catch (Exception ex)
