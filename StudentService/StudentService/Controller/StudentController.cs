@@ -2,6 +2,7 @@
 using ServiceProxies.Abstractions;
 using ServiceProxies.Dtos.EducationDtos;
 using ServiceProxies.Dtos.StudentDtos;
+using System.Net;
 
 namespace StudentService.Controller
 {
@@ -96,6 +97,8 @@ namespace StudentService.Controller
             {
                 _logger.LogInformation("DELETE student called. Id: {Id}", id);
                 //var education = await _educationProxy.DeleteEducation(id);
+                //await Task.Delay(6000); // use this to test BulkheadPolicy
+                //return StatusCode(408, "Request took too long to complete."); use this to test CircuitBreakerPolicy, TimeoutPolicy, CircuitBreakerPolicy, RetryPolicy
                 return Ok($"Delete student with id {id} called");
             }
             catch (Exception ex)

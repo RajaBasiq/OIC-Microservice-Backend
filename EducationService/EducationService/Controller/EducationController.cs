@@ -43,7 +43,8 @@ namespace EducationService.Controller
             {
                 _logger.LogInformation("GET education by id called. Id: {Id}", id);
                 var student = await _studentProxy.GetStudentById(id);
-                return Ok($"Get education with id {id} called");
+                return Ok(student);
+                //return Ok($"Get education with id {id} called");
             }
             catch (Exception ex)
             {
@@ -97,8 +98,9 @@ namespace EducationService.Controller
             try
             {
                 _logger.LogInformation("DELETE education called. Id: {Id}", id);
-                var student = await _studentProxy.DeleteStudent(id);
-                return Ok($"Delete education with id {id} called");
+                string student = await _studentProxy.DeleteStudent(id);
+                return Ok(student);
+                //return Ok($"Delete education with id {id} called");
             }
             catch (Exception ex)
             {
