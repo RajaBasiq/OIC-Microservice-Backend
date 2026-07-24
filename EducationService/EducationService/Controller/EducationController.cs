@@ -3,6 +3,8 @@ using Refit;
 using ServiceProxies.Abstractions;
 using ServiceProxies.Dtos.EducationDtos;
 using ServiceProxies.Dtos.StudentDtos;
+using AuthorizeAttribute = Microsoft.AspNetCore.Authorization.AuthorizeAttribute;
+
 
 
 namespace EducationService.Controller
@@ -37,6 +39,7 @@ namespace EducationService.Controller
         }
         // GET: api/education/5
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<IActionResult> GetEducationById(int id)
         {
             try
